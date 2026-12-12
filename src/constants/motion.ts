@@ -10,6 +10,11 @@ export const CONTENT_TRANSITION = {
   ease: [0.4, 0, 0.2, 1] as [number, number, number, number],
 };
 
+export const BOOT_REVEAL = {
+  duration: 0.42,
+  ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+};
+
 export const ZOOM_TRANSITION = {
   duration: 0.88,
   ease: [0.16, 1, 0.3, 1] as [number, number, number, number],

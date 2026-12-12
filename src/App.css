@@ -6,7 +6,7 @@ html,
 body,
 #root {
   min-height: 100dvh;
-  background: var(--color-lcd-bg);
+  background: #fff;
 }
 
 body {
@@ -39,6 +39,18 @@ body {
   transform: translateY(0);
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
+}
+
+
+.bootScreen {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-interactive) + 2);
+  background: #fff;
+}
+
+.bootReveal {
+  min-height: 100dvh;
 }
 
 .appContainer {

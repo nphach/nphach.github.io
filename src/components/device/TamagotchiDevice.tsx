@@ -1,5 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
-import { BUTTON_ART_SOURCES } from "../../constants/device";
+import {
+  BUTTON_ART_SOURCES,
+  DEVICE_SHELL_IMAGE_PATHS,
+} from "../../constants/device";
 import type { DeviceMetrics } from "../../types/device";
 import type { View } from "../../types/view";
 import { PhysicalButtons } from "./PhysicalButtons";
@@ -40,7 +43,7 @@ export function TamagotchiDevice({
         className="deviceShell"
         transition={deviceTransition}
       >
-        <img className="deviceBase" src="/assets/base/base.svg" alt="" />
+        <img className="deviceBase" src={DEVICE_SHELL_IMAGE_PATHS.base} alt="" />
         {BUTTON_ART_SOURCES.map((name) => (
           <img
             key={name}
@@ -53,7 +56,7 @@ export function TamagotchiDevice({
 
         <img
           className="deviceHeader"
-          src="/assets/base/header.svg"
+          src={DEVICE_SHELL_IMAGE_PATHS.header}
           alt="nikkiphach"
         />
 

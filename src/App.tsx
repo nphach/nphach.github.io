@@ -1,4 +1,4 @@
-import { useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router";
 import "./App.css";
@@ -7,6 +7,7 @@ import { ForegroundLayer } from "./components/layout/ForegroundLayer";
 import { LcdExpandedView } from "./components/lcd/LcdExpandedView";
 import { LcdTrailLayer } from "./components/lcd/LcdTrailLayer";
 import { NotFoundPage } from "./components/NotFoundPage";
+import { useBootSequence } from "./hooks/useBootSequence";
 import { useLcdTrail } from "./hooks/useLcdTrail";
 import { usePortfolioView } from "./hooks/usePortfolioView";
 import { useViewportSize } from "./hooks/useViewportSize";
@@ -24,6 +25,9 @@ function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const prefersReducedMotion = useReducedMotion();
+  const { isBooting, revealTransition } = useBootSequence(
+    prefersReducedMotion ?? false,
+  );
   const viewportSize = useViewportSize();
 
   const route = useMemo(
@@ -68,8 +72,27 @@ function App() {
     document.title = getDocumentTitle(route);
   }, [route]);
 
+  if (isBooting) {
+    return (
+      <div
+        aria-busy="true"
+        aria-label="Loading portfolio"
+        className="bootScreen"
+      />
+    );
+  }
+
   if (route.kind === "notfound") {
-    return <NotFoundPage />;
+    return (
+      <motion.div
+        animate={{ opacity: 1 }}
+        className="bootReveal"
+        initial={prefersReducedMotion ? false : { opacity: 0 }}
+        transition={revealTransition}
+      >
+        <NotFoundPage />
+      </motion.div>
+    );
   }
 
   return (
@@ -78,7 +101,13 @@ function App() {
         skip to content
       </a>
 
-      <main className="appContainer" id="main-content">
+      <motion.main
+        animate={{ opacity: 1 }}
+        className="appContainer bootReveal"
+        id="main-content"
+        initial={prefersReducedMotion ? false : { opacity: 0 }}
+        transition={revealTransition}
+      >
         <LcdTrailLayer
           lcdCanvasRef={lcdTrail.lcdCanvasRef}
           lcdLayerRef={lcdTrail.lcdLayerRef}
@@ -140,7 +169,7 @@ function App() {
             view={portfolio.view}
           />
         </ForegroundLayer>
-      </main>
+      </motion.main>
     </>
   );
 }
