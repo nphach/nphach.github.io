@@ -7,6 +7,7 @@ import { ForegroundLayer } from "./components/layout/ForegroundLayer";
 import { LcdExpandedView } from "./components/lcd/LcdExpandedView";
 import { LcdTrailLayer } from "./components/lcd/LcdTrailLayer";
 import { NotFoundPage } from "./components/NotFoundPage";
+import { getBootWorldRevealTransition } from "./constants/motion";
 import { useBootSequence } from "./hooks/useBootSequence";
 import { useLcdTrail } from "./hooks/useLcdTrail";
 import { usePortfolioView } from "./hooks/usePortfolioView";
@@ -25,9 +26,13 @@ function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const prefersReducedMotion = useReducedMotion();
-  const { isBooting, revealTransition } = useBootSequence(
-    prefersReducedMotion ?? false,
-  );
+  const {
+    completeEntrance,
+    entranceComplete,
+    isBooting,
+    revealTransition,
+    usePocketPop,
+  } = useBootSequence(prefersReducedMotion ?? false);
   const viewportSize = useViewportSize();
 
   const route = useMemo(
@@ -67,6 +72,8 @@ function App() {
 
   const activeSection = route.kind === "work" ? "work" : "about";
   const selectedProjectSlug = route.kind === "work" ? route.slug : null;
+  const bootWorldReveal =
+    usePocketPop && !entranceComplete ? getBootWorldRevealTransition() : undefined;
 
   useEffect(() => {
     document.title = getDocumentTitle(route);
@@ -101,14 +108,9 @@ function App() {
         skip to content
       </a>
 
-      <motion.main
-        animate={{ opacity: 1 }}
-        className="appContainer bootReveal"
-        id="main-content"
-        initial={prefersReducedMotion ? false : { opacity: 0 }}
-        transition={revealTransition}
-      >
+      <main className="appContainer bootReveal" id="main-content">
         <LcdTrailLayer
+          bootWorldReveal={bootWorldReveal}
           lcdCanvasRef={lcdTrail.lcdCanvasRef}
           lcdLayerRef={lcdTrail.lcdLayerRef}
           onPointerLeave={lcdTrail.handlePointerLeave}
@@ -130,6 +132,7 @@ function App() {
         </LcdTrailLayer>
 
         <ForegroundLayer
+          bootWorldReveal={bootWorldReveal}
           contentTransition={portfolio.contentTransition}
           foregroundOpacity={portfolio.foregroundOpacity}
           foregroundScale={portfolio.foregroundScale}
@@ -160,6 +163,7 @@ function App() {
           )}
 
           <TamagotchiDevice
+            bootEntranceActive={usePocketPop && !entranceComplete}
             contentTransition={portfolio.contentTransition}
             deviceOpacity={portfolio.deviceOpacity}
             deviceTransition={portfolio.deviceTransition}
@@ -169,7 +173,18 @@ function App() {
             view={portfolio.view}
           />
         </ForegroundLayer>
-      </motion.main>
+
+        {usePocketPop && !entranceComplete ? (
+          <motion.div
+            animate={{ opacity: 0 }}
+            aria-hidden="true"
+            className="bootEntranceScrim"
+            initial={{ opacity: 1 }}
+            onAnimationComplete={completeEntrance}
+            transition={bootWorldReveal}
+          />
+        ) : null}
+      </main>
     </>
   );
 }

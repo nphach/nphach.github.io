@@ -41,12 +41,30 @@ body {
   outline-offset: var(--focus-offset);
 }
 
-
 .bootScreen {
   position: fixed;
   inset: 0;
   z-index: calc(var(--z-interactive) + 2);
   background: #fff;
+}
+
+.bootEntranceScrim {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-interactive) + 3);
+  background: #fff;
+  pointer-events: none;
+}
+
+.device--bootEntrance {
+  z-index: calc(var(--z-interactive) + 4);
+  will-change: transform, opacity;
+}
+
+.gridBootWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .bootReveal {
@@ -1087,7 +1105,6 @@ body {
   top: 50%;
   left: 50%;
   z-index: var(--z-device-shell);
-  transform: translate(-50%, -50%);
 }
 
 .deviceShell {

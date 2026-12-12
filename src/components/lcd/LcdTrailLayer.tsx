@@ -1,6 +1,12 @@
+import { motion } from "motion/react";
 import type { ReactNode, RefObject } from "react";
 
 type LcdTrailLayerProps = {
+  bootWorldReveal?: {
+    delay: number;
+    duration: number;
+    ease: [number, number, number, number];
+  };
   children: ReactNode;
   lcdCanvasRef: RefObject<HTMLCanvasElement | null>;
   lcdLayerRef: RefObject<HTMLDivElement | null>;

@@ -5,6 +5,11 @@ import { BackgroundGrid } from "./BackgroundGrid";
 import { HoleMask } from "./HoleMask";
 
 type ForegroundLayerProps = {
+  bootWorldReveal?: {
+    delay: number;
+    duration: number;
+    ease: [number, number, number, number];
+  };
   children: ReactNode;
   contentTransition: { duration: number };
   foregroundOpacity: number;
