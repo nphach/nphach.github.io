@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import type { ReactNode, RefObject } from "react";
 
 type LcdTrailLayerProps = {
